@@ -1,3 +1,4 @@
+const os = require("os");
 const express = require("express");
 const router = express.Router();
 const path = require("path");
@@ -97,14 +98,8 @@ router.post("/send", protect, adminOnly, async (req, res) => {
   },
 };
 
-    // Save the file temporarily on the server
-    const fileName = `attendance_${fromMonth}_to_${toMonth}_${Date.now()}.xlsx`;
-    const filePath = path.join(__dirname, "..", "temp", fileName);
-
-    // Ensure temp directory exists
-    if (!fs.existsSync(path.join(__dirname, "..", "temp"))) {
-      fs.mkdirSync(path.join(__dirname, "..", "temp"));
-    }
+const fileName = `attendance_${fromMonth}_to_${toMonth}_${Date.now()}.xlsx`;
+const filePath = path.join(os.tmpdir(), fileName);
 
     await new Promise((resolve, reject) => {
       wb.write(filePath, (err) => {
